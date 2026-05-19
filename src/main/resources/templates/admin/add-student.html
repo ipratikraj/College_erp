@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::body}, 'Add Student')}">
+<body>
+<div class="card" style="max-width:500px;">
+    <div class="card-header py-3">Add New Student</div>
+    <div class="card-body">
+        <form th:action="@{/admin/add-student}" method="post">
+            <div class="row g-3">
+                <div class="col-6">
+                    <label class="form-label small">USN</label>
+                    <input type="text" name="usn" class="form-control" placeholder="1CS21004" required/>
+                </div>
+                <div class="col-6">
+                    <label class="form-label small">Username</label>
+                    <input type="text" name="username" class="form-control" placeholder="student4" required/>
+                </div>
+                <div class="col-12">
+                    <label class="form-label small">Full Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="Full name" required/>
+                </div>
+                <div class="col-6">
+                    <label class="form-label small">Gender</label>
+                    <select name="sex" class="form-select">
+                        <option>Male</option><option>Female</option>
+                    </select>
+                </div>
+                <div class="col-6">
+                    <label class="form-label small">Date of Birth</label>
+                    <input type="date" name="dob" class="form-control"/>
+                </div>
+                <div class="col-12">
+                    <label class="form-label small">Class</label>
+                    <select name="classId" class="form-select" required>
+                        <option th:each="c : ${classes}" th:value="${c.id}" th:text="${c.displayName}">-</option>
+                    </select>
+                </div>
+                <div class="col-12 text-muted small">Default password: <strong>student123</strong></div>
+            </div>
+            <div class="mt-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Add Student</button>
+                <a th:href="@{/admin/dashboard}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

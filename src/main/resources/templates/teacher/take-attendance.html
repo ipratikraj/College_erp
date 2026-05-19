@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::body}, 'Take Attendance')}">
+<body>
+<div class="card">
+    <div class="card-header py-3 d-flex justify-content-between">
+        <div>
+            <span class="fw-bold" th:text="${assignment.course.name}">-</span> —
+            <span class="text-muted" th:text="${session.date}">-</span>
+        </div>
+        <a th:href="@{/teacher/attendance/{id}(id=${assignment.id})}" class="btn btn-sm btn-outline-secondary">← Back</a>
+    </div>
+    <div class="card-body">
+        <div class="mb-3 d-flex gap-2">
+            <button class="btn btn-sm btn-success" onclick="markAll('present')">✓ Mark All Present</button>
+            <button class="btn btn-sm btn-danger"  onclick="markAll('absent')">✗ Mark All Absent</button>
+        </div>
+
+        <form th:action="@{/teacher/attendance/{aid}/take/{sid}(aid=${assignment.id},sid=${session.id})}" method="post">
+            <table class="table align-middle">
+                <thead class="table-light">
+                    <tr><th>#</th><th>USN</th><th>Name</th><th class="text-center">Attendance</th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="s, i : ${students}">
+                        <td th:text="${i.count}">1</td>
+                        <td><span class="badge bg-light text-dark" th:text="${s.usn}">-</span></td>
+                        <td class="fw-semibold" th:text="${s.name}">-</td>
+                        <td class="text-center">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input r" type="radio" th:name="'att_'+${s.usn}"
+                                       th:id="'p_'+${s.usn}" value="present" th:checked="${existing[s.usn]==true}"/>
+                                <label class="form-check-label text-success" th:for="'p_'+${s.usn}">Present</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input r" type="radio" th:name="'att_'+${s.usn}"
+                                       th:id="'a_'+${s.usn}" value="absent" th:checked="${existing[s.usn]==false}"/>
+                                <label class="form-check-label text-danger" th:for="'a_'+${s.usn}">Absent</label>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="text-end">
+                <button type="submit" class="btn btn-primary px-4">Save Attendance</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+function markAll(v) {
+    document.querySelectorAll('.r[value="'+v+'"]').forEach(r => r.checked = true);
+}
+</script>
+</body>
+</html>

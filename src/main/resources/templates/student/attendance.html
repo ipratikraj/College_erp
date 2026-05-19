@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::body}, 'Attendance')}">
+<body>
+<div class="card">
+    <div class="card-header py-3">My Attendance — <span th:text="${student.name}"></span></div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr><th>Subject</th><th class="text-center">Present</th><th class="text-center">Total</th>
+                    <th class="text-center">%</th><th class="text-center">Need 75%?</th><th class="text-center">Detail</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="s : ${summaries}">
+                    <td class="fw-semibold" th:text="${s.course.name}">-</td>
+                    <td class="text-center text-success fw-bold" th:text="${s.attended}">0</td>
+                    <td class="text-center" th:text="${s.total}">0</td>
+                    <td class="text-center fw-bold"
+                        th:classappend="${s.percentage >= 75 ? 'text-success' : 'text-danger'}"
+                        th:text="${s.percentage} + '%'">0%</td>
+                    <td class="text-center small">
+                        <span th:if="${s.percentage >= 75}" class="text-success">✓ Safe</span>
+                        <span th:unless="${s.percentage >= 75}" class="text-danger fw-semibold"
+                              th:text="${s.needMore} + ' more classes'">-</span>
+                    </td>
+                    <td class="text-center">
+                        <a th:href="@{/student/attendance/{id}(id=${s.course.id})}"
+                           class="btn btn-sm btn-outline-primary">View</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

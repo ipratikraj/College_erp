@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::body}, 'Attendance Detail')}">
+<body>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h6 class="mb-0 fw-bold" th:text="${course.name}">-</h6>
+    <a th:href="@{/student/attendance}" class="btn btn-sm btn-outline-secondary">← Back</a>
+</div>
+
+<!-- Stats -->
+<div class="row g-3 mb-3">
+    <div class="col-md-3"><div class="card text-center p-3">
+        <div class="fs-2 fw-bold text-success" th:text="${present}">0</div><small class="text-muted">Present</small>
+    </div></div>
+    <div class="col-md-3"><div class="card text-center p-3">
+        <div class="fs-2 fw-bold text-danger" th:text="${total - present}">0</div><small class="text-muted">Absent</small>
+    </div></div>
+    <div class="col-md-3"><div class="card text-center p-3">
+        <div class="fs-2 fw-bold text-primary" th:text="${total}">0</div><small class="text-muted">Total</small>
+    </div></div>
+    <div class="col-md-3"><div class="card text-center p-3">
+        <div class="fs-2 fw-bold" th:classappend="${percentage>=75?'text-success':'text-danger'}"
+             th:text="${percentage} + '%'">0%</div><small class="text-muted">Percentage</small>
+    </div></div>
+</div>
+
+<!-- Date-wise -->
+<div class="card">
+    <div class="card-header py-3">Date-wise Record</div>
+    <div class="card-body p-0">
+        <table class="table mb-0">
+            <thead class="table-light"><tr><th>#</th><th>Date</th><th class="text-center">Status</th></tr></thead>
+            <tbody>
+                <tr th:each="r, i : ${records}">
+                    <td th:text="${i.count}">1</td>
+                    <td th:text="${r.date}">-</td>
+                    <td class="text-center">
+                        <span th:if="${r.present}"   class="badge-p">✓ Present</span>
+                        <span th:unless="${r.present}" class="badge-a">✗ Absent</span>
+                    </td>
+                </tr>
+                <tr th:if="${records.empty}">
+                    <td colspan="3" class="text-center text-muted py-4">No records yet</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
